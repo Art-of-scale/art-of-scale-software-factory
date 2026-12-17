@@ -57,7 +57,8 @@ Per level:
 
 ## 4. Rules
 **Always**
-- Read the "Guards:" line at session start, and make it the **first line of text of your first reply**, word for word ("Guards: live …"), even when the factory is already installed. If it says OFF, stop and tell the Owner before any work.
+- Read the "Guards:" line at session start, and make it the **first line of text of your first reply**, word for word ("Guards: live …"), even when the factory is already installed. If it says OFF, stop and tell the Owner before any work. If no "Guards:" line is in your context, run `bash .claude/hooks/session-start.sh` as your only first command and quote its line; run nothing else before it.
+- Give times in the Owner's time zone (South Africa: SAST), never UTC.
 - Use the status words exactly: **factory ready** (the guards and checks work) and the app's **class** (for example "Class P app"). Never call an app "production ready" before the Art of Scale Production-Ready Gate (Level 5).
 - Explain in plain English, short sentences. No jargon without a one-line meaning.
 - Show evidence for "done": build result, test output, what you checked, or the live link. Never "should work".
@@ -73,11 +74,16 @@ Per level:
 - **Multiple choice first.** When a question has a small set of likely answers, ask it as a multiple-choice selector: use your built-in question tool if you have one (Claude Code: AskUserQuestion, 2–4 options plus "Other"), with your recommended option first. If you have no such tool, number the options and ask the Owner to reply with the number. Use free text only for answers no list can cover (names, the app idea).
 - **Hand-hold every click.** Whenever the Owner must act in another website (GitHub, Vercel, Supabase, Claude, Lovable), follow the hand-holding standard in `docs/LINKS.md`: numbered steps with the true count, one action each, a **direct link** to the exact page, the exact button name in bold, what they should see, and "send me a screenshot" if it looks different. Assume the Owner wants exact hand-holding until every step is done.
 
+- **Connectors:** use none (mail, calendar, drive, Supabase or other) in a factory session unless the Owner asks for one specific use, and only for that use. Never write a lesson or standing rule that uses a connector.
+- **No outside hosts** for fonts or scripts (Google Fonts, CDNs): they send every visitor's IP address to a third party. System fonts, or bundle with npm.
+- Every `user_id` column has `on delete cascade` (or another stated leaver rule), so a person who leaves can be deleted.
+
 **Ask first**
 - New paid service, new package that is large or unusual, deleting data or tables, changing the stack, anything touching real personal data.
 
 **Never**
-- Put keys, passwords or tokens in code, chat, commits or docs. Only the public Supabase key goes in Vercel settings. Never ask for the service-role or secret key.
+- Put keys, passwords or tokens in code, chat, commits or docs. Only the Supabase URL and public key go in Vercel settings; if the Vercel–Supabase connection added secret settings, help the Owner delete them (`sf-start` stage 1). Never ask for the service-role or secret key, or for any setting's value.
+- Tell the Owner to click through a database or security warning you have not seen. Ask for a screenshot first.
 - Disable or weaken a test to make it pass. Never hide errors behind blanket try/catch, silent fallbacks, `any` casts or ignored type errors. If something can fail, show a clear message to the user and log the error.
 - Force-push or rewrite history.
 - Build payments, store ID/health/banking data, or write into core business systems: tell the Owner this needs an engineer (Class 4: engineers only).
